@@ -6,6 +6,21 @@
  * 并行和并发 并行：同一时刻处理事情的能力 并发：与单位时间相关，单位时间内处理事情的能力
  * 高并发编程的意义、好处和注意事项 充分利用CPU的资源、加快响应时间、代码模块化异步化  线程共享资源可能存在冲突、死锁；线程数太多可能搞垮机器
 * JAVA里的程序天生是多线程的
+* * public class Test01 {
+* * 	public static void main(String[] args) {
+* * 		ThreadMXBean threadMXBean = ManagementFactory.getThreadMXBean();
+* * 		ThreadInfo[] threadInfos = threadMXBean.dumpAllThreads(false, false);
+* * 		for (ThreadInfo info : threadInfos) {
+* * 			System.out.println("id:" + info.getThreadId() + " name:" + info.getThreadName());
+* * 		}
+* * 	}
+* * }
+
+* id:5 name:Attach Listener
+* id:4 name:Signal Dispatcher
+* id:3 name:Finalizer
+* id:2 name:Reference Handler
+* id:1 name:main
 
 # 2.线程的并发工具类
 # 3.线程原子操作CAS
